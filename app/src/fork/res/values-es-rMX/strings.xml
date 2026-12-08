@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Archivo añadido por rogies.dev para aida, 2026-12-07. Licencia GPL-2.0. -->
+<!-- Overlay del fork: tiene prioridad sobre app/src/main/res (ver docs/ai/identidad.md). -->
+<resources>
+	<string name="login_help_description">Escanea el código QR para más información.</string>
+</resources>

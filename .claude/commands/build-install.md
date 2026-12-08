@@ -15,6 +15,6 @@ Compila e instala la build debug en el dispositivo Android TV.
      y el `What went wrong` de Gradle), máximo ~15 entradas, y propón la causa probable. No leas nada bajo `build/`.
 3. Si compila, ejecuta `./gradlew installDebug --console=plain -q 2>&1 | tail -n 30`.
    - Errores típicos: `INSTALL_FAILED_UPDATE_INCOMPATIBLE` (firma distinta → sugerir
-     `adb uninstall org.jellyfin.androidtv.debug`, pedir confirmación antes), dispositivo `unauthorized`/`offline`.
-4. Si se instaló, lánzala: `adb shell monkey -p org.jellyfin.androidtv.debug -c android.intent.category.LEANBACK_LAUNCHER 1`.
+     `adb uninstall dev.rogies.aida.debug`, pedir confirmación antes), dispositivo `unauthorized`/`offline`.
+4. Si se instaló, lánzala: `adb shell monkey -p dev.rogies.aida.debug -c android.intent.category.LEANBACK_LAUNCHER 1`.
 5. Resultado final en ≤5 líneas: compilación OK/KO, instalación OK/KO, dispositivo, y siguiente paso si algo falló.

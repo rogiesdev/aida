@@ -21,16 +21,21 @@
 # Instalar en la TV (ADB por red activado en la TV):
 adb connect <IP_TV>:5555
 ./gradlew installDebug                       # o: adb install -r app/build/outputs/apk/debug/*.apk
-adb shell monkey -p org.jellyfin.androidtv.debug -c android.intent.category.LEANBACK_LAUNCHER 1
-adb logcat --pid=$(adb shell pidof org.jellyfin.androidtv.debug)
+adb shell monkey -p dev.rogies.aida.debug -c android.intent.category.LEANBACK_LAUNCHER 1
+adb logcat --pid=$(adb shell pidof dev.rogies.aida.debug)
+# Verificar el APK sin instalar (id, etiqueta, idiomas, recursos); permitido en .claude/settings.local.json:
+$ANDROID_HOME/build-tools/37.0.0/aapt2 dump badging app/build/outputs/apk/debug/aida-v*-debug.apk
+$ANDROID_HOME/build-tools/37.0.0/aapt2 dump resources <apk> | grep -A6 "string/app_name"
 ```
-- El APK debug usa el id `org.jellyfin.androidtv.debug`, así que convive con la versión release.
+- El APK debug usa el id `dev.rogies.aida.debug`, así que convive con la versión release.
 - **detekt tiene `ignoreFailures=true`** (se aplica en la raíz y analiza todo el repo): un BUILD SUCCESSFUL no basta.
   Filtra la salida de consola por los archivos que tocaste, p. ej. `./gradlew detekt 2>&1 | grep -F -f <(git diff --name-only)`,
   y comprueba que no añades incidencias nuevas. No leas los informes de `build/`.
 - lint tiene `abortOnError=false`. Las reglas están en `android-lint.xml`; `LogNotTimber` es error (usa Timber, nunca `android.util.Log`).
 - Firma release: solo si están definidos `keystore.file`, `keystore.password`, `signing.key.alias` y `signing.key.password`
   (propiedades Gradle o variables `KEYSTORE_FILE`…). Versión: propiedad `jellyfin.version` / variable `JELLYFIN_VERSION` (ver `buildSrc/`).
+  Las claves van en `~/.gradle/gradle.properties` (fuera del repo); el keystore no se versiona (`*.jks` está en .gitignore).
+  Release: `./gradlew assembleRelease -Pjellyfin.version=X.Y.Z` → `aida-vX.Y.Z-release.apk`.
 
 ## Módulos
 | Módulo | Contenido |
@@ -56,6 +61,8 @@ Los módulos fuera de `app/` usan `src/main/kotlin/` con carpetas planas: el paq
 - **Canales de Android TV / watch next**: `P/integration/` · **Telemetría (ACRA)**: `P/telemetry/`.
 - **Componentes y tema Compose**: `P/ui/base/`, `P/ui/composable/`, `design/`.
 - **Textos de la UI**: `app/src/main/res/values/strings.xml` (solo el idioma base).
+- **Identidad visible (nombre, iconos, logos, QR)**: overlay `app/src/fork/res/` (prioridad sobre `src/main/res`) y `P/fork/ForkIdentity.kt`.
+  Para cambiar un gráfico o un texto de marca, añade un recurso con el **mismo nombre** en el overlay, sin editar `src/main/res`. → `docs/ai/identidad.md`.
 - **Dependencias y versiones**: `gradle/libs.versions.toml`. **CI**: `.github/workflows/` (app-build, app-lint, app-test).
 
 ## Convenciones observadas
@@ -90,6 +97,16 @@ Los módulos fuera de `app/` usan `src/main/kotlin/` con carpetas planas: el paq
 - `docs/ai/playback.md` — los dos stacks de reproducción, enrutado, plugins, device profile, reporte al servidor.
 - `docs/ai/navigation-ui.md` — activities, Destinations/NavigationRepository, navigation3, ajustes, Leanback vs Compose.
 - `docs/ai/auth-server.md` — arranque, ApiClient, servidores, login, sesión, almacenamiento de tokens, preferencias.
+- `docs/ai/identidad.md` — inventario de la marca (qué se cambió, qué no y por qué), tamaños de imagen y cómo cambiar el applicationId.
 
 ## Cambios del fork
 <!-- Formato: - **Nombre** — descripción breve. Archivos de upstream tocados: `ruta` (motivo). Archivos propios: `ruta`. -->
+- **Configuración para agentes** — AGENTS.md, CLAUDE.md, `docs/ai/`, `.claude/` (settings y comandos), CHANGES-FORK.md y bloque Fork en `.gitignore`.
+- **Identidad AIDA** — nombre AIDA, icono, banner, logo y QR mediante el overlay `app/src/fork/res`; `ClientInfo` e informes con `ForkIdentity`;
+  atribución a upstream en "Acerca de"; APK `aida-v*`. Archivos de upstream tocados: `app/build.gradle.kts` (sourceSets y archivesName),
+  `AppModule.kt`, `TelemetryService.kt`, `deviceProfileReport.kt`, `SelectServerFragment.kt`, `SettingsAboutScreen.kt` (literales → `ForkIdentity`),
+  `fastlane/metadata/android/{en-US,es}`. Archivos propios: `app/src/fork/res/**`, `P/fork/*.kt`, `README-FORK.md`.
+  applicationId `dev.rogies.aida` (el `namespace` no cambia). El source set debug usa **solo** `src/fork/res`. `localeFilters` deja solo español en el APK.
+  QR → https://rogies.dev/aq0, con el texto `login_help_description` sobrescrito en el overlay (`values` + 4 variantes `es`).
+  La atribución "Basado en…" de "Acerca de" es intencionadamente discreta (alfa 0.06) y no se puede enfocar: no la "arregles".
+  Los textos que mencionan Jellyfin se dejan a propósito: la UI se simplificará más adelante.

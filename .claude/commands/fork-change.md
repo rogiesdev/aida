@@ -42,6 +42,9 @@ Dónde va la línea:
   colócala debajo de esa cabecera. Si no hay `package`, en la línea 1.
 - **XML**: justo después de la declaración `<?xml …?>`; si no la hay, en la línea 1.
 - **Shell**: después del shebang. **Resto**: en la línea 1.
+- **`.md` con bloque YAML inicial** (`---` … `---`, p. ej. `.claude/commands/*.md`): justo después del `---` de cierre. En la línea 1 rompería el bloque.
+- **`.gitignore`**: dentro del bloque `# ==== Fork ====`, justo debajo del encabezado. No toques la zona de upstream.
+- **Sin aviso** (solo se registran en CHANGES-FORK.md): `.txt` (p. ej. `fastlane/**`, cuyo texto se publica en la tienda tal cual).
 
 Reglas:
 - Busca primero una línea existente que contenga `para FORK` ("Modificado por" o "Archivo añadido por").

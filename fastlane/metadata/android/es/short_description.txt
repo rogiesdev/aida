@@ -1,1 +1,1 @@
-Cliente de TV para Jellyfin, el sistema multimedia de software libre
+Tu SmarTV con todo el contenido de TV

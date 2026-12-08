@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Archivo añadido por rogies.dev para aida, 2026-12-07. Licencia GPL-2.0. -->
+<resources>
+    <color name="logo_gradient_start">#AA5CC3</color>
+    <color name="logo_gradient_stop">#00A4DC</color>
+    <color name="logo_background">#0B1022</color>
+    <color name="logo_text">#FFFFFF</color>
+</resources>

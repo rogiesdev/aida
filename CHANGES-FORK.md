@@ -24,6 +24,23 @@ Entradas generadas por /fork-change, la más reciente arriba. Formato:
 - **Eliminados:** `ruta`, …
 -->
 
+### 2026-12-07 — Identidad visible AIDA: nombre, iconos, banner, logo, QR, applicationId e idioma español
+- **Rama:** start-fork/aida
+- **Base upstream:** v0.20.1
+- **Añadidos:** `README-FORK.md`, `docs/ai/identidad.md`,
+  `app/src/main/java/org/jellyfin/androidtv/fork/ForkIdentity.kt`, `app/src/main/java/org/jellyfin/androidtv/fork/ForkAboutItem.kt`,
+  overlay `app/src/fork/res/`: `values/strings.xml`, `values/logo.xml`, `values-es/strings.xml`, `values-es-rAR/strings.xml`,
+  `values-es-rMX/strings.xml`, `values-b+es+419/strings.xml`, `xml/backup_rules.xml`, `xml/backup_content.xml`,
+  `drawable/{app_logo,app_icon_background,app_icon_foreground,app_icon_foreground_monochrome,app_banner_background,app_banner_foreground,ic_jellyfin}.xml`,
+  `drawable-v24/app_logo.xml`, `drawable{,-xhdpi,-xxhdpi,-xxxhdpi}/qr_jellyfin_docs.png`,
+  `mipmap-{mdpi,hdpi,xhdpi,xxhdpi,xxxhdpi}/app_icon.png`, `mipmap-{mdpi,hdpi,xhdpi,xxhdpi,xxxhdpi}/app_banner.png`
+- **Modificados:** `app/build.gradle.kts` (applicationId `dev.rogies.aida`, overlay en sourceSets, `localeFilters` solo español, APK `aida-v*`),
+  `app/src/main/java/org/jellyfin/androidtv/di/AppModule.kt`, `.../telemetry/TelemetryService.kt`, `.../util/profile/deviceProfileReport.kt`,
+  `.../ui/settings/screen/about/SettingsAboutScreen.kt`, `.../ui/startup/fragment/SelectServerFragment.kt`,
+  `AGENTS.md`, `.claude/commands/build-install.md`, `.claude/commands/fork-change.md`,
+  `fastlane/metadata/android/{en-US,es}/{title,short_description}.txt`, `fastlane/metadata/android/en-US/images/{icon,featureGraphic,tvBanner}.png`
+- **Eliminados:** `fastlane/metadata/android/en-US/images/tvScreenshots/{1,2,3}.png`, `fastlane/metadata/android/en-US/images/phoneScreenshots/{1,2,3}.png`
+
 ### 2026-12-02 — Configuración inicial para agentes de IA, registro GPL y .gitignore del fork
 - **Rama:** start-fork/aida
 - **Base upstream:** v0.20.1
