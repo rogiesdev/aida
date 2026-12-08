@@ -7,3 +7,27 @@ local.properties
 .kotlin/
 build/
 captures/
+
+# ==== Fork ====
+# Modificado por rogies.dev para aida; última modificación: 2026-12-02. Ver CHANGES-FORK.md.
+# Lo que está por encima de este bloque es de upstream: no editar ni reordenar.
+# Tampoco ignorar: .claude/settings.json, .claude/commands/, AGENTS.md, CLAUDE.md, docs/ai/, gradle/wrapper/
+
+# Local / IA
+CLAUDE.local.md
+.claude/settings.local.json
+
+# Secretos de firma
+*.jks
+*.keystore
+keystore.properties
+.env
+
+# Artefactos y logs (captures/ y .kotlin/ ya están arriba)
+*.apk
+*.aab
+*.log
+
+# Editor
+.vscode/*
+!.vscode/extensions.json

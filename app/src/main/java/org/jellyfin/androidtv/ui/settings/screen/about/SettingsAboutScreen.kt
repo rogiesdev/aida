@@ -1,13 +1,16 @@
 package org.jellyfin.androidtv.ui.settings.screen.about
 
+// Modificado por rogies.dev para aida; última modificación: 2026-12-07. Ver CHANGES-FORK.md.
+
 import android.content.ClipData
 import android.os.Build
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import org.jellyfin.androidtv.BuildConfig
 import org.jellyfin.androidtv.R
+import org.jellyfin.androidtv.fork.ForkIdentity
+import org.jellyfin.androidtv.fork.forkAboutItem
 import org.jellyfin.androidtv.ui.base.Icon
 import org.jellyfin.androidtv.ui.base.Text
 import org.jellyfin.androidtv.ui.base.list.ListButton
@@ -36,8 +39,8 @@ fun SettingsAboutScreen(launchedFromLogin: Boolean = false) {
 		}
 
 		item {
-			val heading = "Jellyfin app version"
-			val caption = "jellyfin-androidtv ${BuildConfig.VERSION_NAME} ${BuildConfig.BUILD_TYPE}"
+			val heading = "Versión de ${ForkIdentity.APP_NAME}"
+			val caption = ForkIdentity.versionLabel
 			ListButton(
 				leadingContent = { Icon(painterResource(R.drawable.ic_jellyfin), contentDescription = null) },
 				headingContent = { Text(heading) },
@@ -46,6 +49,8 @@ fun SettingsAboutScreen(launchedFromLogin: Boolean = false) {
 				modifier = Modifier.focusKey("version")
 			)
 		}
+
+		forkAboutItem()
 
 		item {
 			val heading = stringResource(R.string.pref_device_model)

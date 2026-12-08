@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Archivo añadido por rogies.dev para aida, 2026-12-07. Licencia GPL-2.0. -->
+<!-- Overlay del fork: estos valores tienen prioridad sobre app/src/main/res (ver docs/ai/identidad.md). -->
+<resources>
+	<string name="app_name_release" translatable="false">AIDA</string>
+	<string name="app_name_debug" translatable="false">AIDA Debug</string>
+	<string name="login_help_description">Scan the QR code for more information.</string>
+</resources>
